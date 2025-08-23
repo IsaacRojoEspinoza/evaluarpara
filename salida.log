@@ -1,0 +1,13 @@
+nohup: ignoring input
+npm warn Unknown project config "enable-pre-post-scripts". This will stop working in the next major version of npm.
+
+> evaluarparavisivilizarlacorrupcion@1.0.0 dev
+> cross-env NODE_OPTIONS=--no-deprecation next dev
+
+   ▲ Next.js 15.4.4
+   - Local:        http://localhost:3000
+   - Network:      http://85.31.225.41:3000
+   - Environments: .env
+
+ ✓ Starting...
+ ✓ Ready in 1926ms
