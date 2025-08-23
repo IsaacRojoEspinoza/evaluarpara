@@ -14,11 +14,11 @@ import { Header } from './Header/config'
 import { plugins } from './plugins'
 import { defaultLexical } from '@/fields/defaultLexical'
 import { getServerSideURL } from './utilities/getURL'
+import { customTranslations } from './spain/custom-translations'
 import { es } from '@payloadcms/translations/languages/es'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
-console.log('es translations:', es);
 export default buildConfig({
   admin: {
     components: {
@@ -28,10 +28,7 @@ export default buildConfig({
     importMap: {
       baseDir: path.resolve(dirname),
     },
-    i18n: {
-  supportedLanguages: [es],
-  fallbackLng: 'es',
-    },
+
     user: Users.slug,
     livePreview: {
       breakpoints: [
@@ -61,6 +58,11 @@ export default buildConfig({
     url: process.env.DATABASE_URI || '',
   }),
   collections: [Pages, Posts, Media, Categories, Users],
+  i18n: {
+    fallbackLanguage: 'es', // Cambiado a español como idioma de respaldo
+    supportedLanguages: { es }, // Solo español
+    translations: customTranslations, // Usar traducciones personalizadas
+  },
   cors: [getServerSideURL()].filter(Boolean),
   globals: [Header, Footer],
   plugins: [
