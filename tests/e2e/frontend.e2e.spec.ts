@@ -9,12 +9,12 @@ test.describe('Frontend', () => {
   })
 
   test('can go on homepage', async ({ page }) => {
-    await page.goto('http://localhost:3000')
+    await page.goto('https://www.evaluarparavisibilizarlacorrupcion.org/')
 
-    await expect(page).toHaveTitle(/Payload Website Template/)
+    await expect(page).toHaveTitle(/Evaluar para visibilizar la corrupción/)
 
     const heading = page.locator('h1').first()
 
-    await expect(heading).toHaveText('Payload Website Template')
+    await expect(heading).toHaveText('Evaluar para visibilizar la corrupción')
   })
 })
