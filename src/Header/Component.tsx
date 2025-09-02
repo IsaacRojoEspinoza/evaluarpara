@@ -1,3 +1,6 @@
+
+
+// Content substitutes: Replaces original Component.tsx to ensure proper client component usage
 import { HeaderClient } from './Component.client'
 import { getCachedGlobal } from '@/utilities/getGlobals'
 import React from 'react'
