@@ -1,7 +1,7 @@
 import { mongooseAdapter } from '@payloadcms/db-mongodb'
 import sharp from 'sharp'
 import path from 'path'
-import { buildConfig, PayloadRequest } from 'payload'
+import { buildConfig, PayloadRequest} from 'payload'
 import { fileURLToPath } from 'url'
 
 import { Categories } from './collections/Categories'
@@ -17,6 +17,7 @@ import { getServerSideURL } from './utilities/getURL'
 import { customTranslations } from './spain/custom-translations'
 import { es } from '@payloadcms/translations/languages/es'
 
+
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 export default buildConfig({
@@ -24,6 +25,9 @@ export default buildConfig({
     components: {
       beforeLogin: ['@/components/BeforeLogin'],
       beforeDashboard: ['@/components/BeforeDashboard'],
+      graphics: {
+        Logo: '/graphics/Logo/index.tsx#Logo',
+      },
     },
     importMap: {
       baseDir: path.resolve(dirname),
