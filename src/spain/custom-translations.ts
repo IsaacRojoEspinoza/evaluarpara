@@ -16,70 +16,90 @@ export const customTranslations = {
       unauthorized: 'No autorizado. Por favor, inicia sesión.',
       notFound: 'Recurso no encontrado.',
     },
-fields: {
-      // ... (otras traducciones)
+    fields: {
       metaTitle: 'Título Meta', // Para MetaTitleField
       metaImage: 'Imagen Meta', // Para MetaImageField
       metaDescription: 'Descripción Meta', // Para MetaDescriptionField
       preview: 'Vista previa', // Para PreviewField
     },
     collections: {
-     pages: {
-        singular: 'Página',
-        plural: 'Páginas',
-        group: 'Contenido',
-        title: 'Título de la página',
-        content: 'Contenido de la página',
-        placeholder: { title: 'Introduce el título de la página' },
-        hero: 'Hero', // Nueva traducción
-        seo: 'SEO', // Nueva traducción
+      pages: {
+        labels: {
+          singular: 'Página',
+          plural: 'Páginas',
+        },
+        admin: {
+          group: 'Contenido',
+        },
       },
       posts: {
-        singular: 'Publicación',
-        plural: 'Publicaciones',
-        group: 'Contenido',
-        title: 'Título de la publicación',
-        content: 'Contenido de la publicación',
-        placeholder: { title: 'Introduce el título de la publicación' },
+        labels: {
+          singular: 'Publicación',
+          plural: 'Publicaciones',
+        },
+        admin: {
+          group: 'Contenido',
+        },
       },
       media: {
-        singular: 'Medio',
-        plural: 'Medios',
-        group: 'Recursos',
-        image: 'Imagen',
-        placeholder: { image: 'Sube una imagen' },
+        labels: {
+          singular: 'Medio',
+          plural: 'Medios',
+        },
+        admin: {
+          group: 'Recursos',
+        },
       },
       categories: {
-        singular: 'Categoría',
-        plural: 'Categorías',
-        group: 'Contenido',
-        name: 'Nombre de la categoría',
-        placeholder: { name: 'Introduce el nombre de la categoría' },
+        labels: {
+          singular: 'Categoría',
+          plural: 'Categorías',
+        },
+        admin: {
+          group: 'Contenido',
+        },
       },
       users: {
-        singular: 'Usuario',
-        plural: 'Usuarios',
-        group: 'Administración',
-        email: 'Correo electrónico',
-        password: 'Contraseña',
-        name: 'Nombre',
-        placeholder: {
-          email: 'Introduce el correo electrónico',
-          password: 'Introduce la contraseña',
-          name: 'Introduce el nombre',
+        labels: {
+          singular: 'Usuario',
+          plural: 'Usuarios',
+        },
+        admin: {
+          group: 'Administración',
+        },
+      },
+      // Traducciones para colecciones de plugins
+      redirects: {
+        labels: {
+          singular: 'Redirección',
+          plural: 'Redirecciones',
+        },
+      },
+      forms: {
+        labels: {
+          singular: 'Formulario',
+          plural: 'Formularios',
+        },
+      },
+      'form-submissions': {
+        labels: {
+          singular: 'Envío de Formulario',
+          plural: 'Envíos de Formularios',
+        },
+      },
+      'search-results': {
+        labels: {
+          singular: 'Resultado de Búsqueda',
+          plural: 'Resultados de Búsqueda',
         },
       },
     },
     globals: {
       header: {
         label: 'Encabezado',
-        navItems: 'Elementos de navegación',
-        placeholder: { navItems: 'Introduce la etiqueta del elemento' },
       },
       footer: {
         label: 'Pie de página',
-        links: 'Enlaces del pie de página',
-        placeholder: { links: 'Introduce el enlace del pie de página' },
       },
     },
     components: {

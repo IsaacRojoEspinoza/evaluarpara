@@ -6,6 +6,10 @@ import { slugField } from '@/fields/slug'
 
 export const Categories: CollectionConfig = {
   slug: 'categories',
+    labels: {
+    singular: { es: 'Categoría' },
+    plural: { es: 'Categorías' },
+  },
   access: {
     create: authenticated,
     delete: authenticated,

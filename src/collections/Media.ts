@@ -16,6 +16,10 @@ const dirname = path.dirname(filename)
 
 export const Media: CollectionConfig = {
   slug: 'media',
+  labels: {
+    singular: { es: 'Imagen' },
+    plural: { es: 'Imágenes' },
+  },
   access: {
     create: authenticated,
     delete: authenticated,

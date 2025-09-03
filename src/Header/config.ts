@@ -1,10 +1,13 @@
-import type { GlobalConfig } from 'payload'
+import type { GlobalConfig } from 'payload';
 
-import { link } from '@/fields/link'
-import { revalidateHeader } from './hooks/revalidateHeader'
+import { link } from '@/fields/link';
+import { revalidateHeader } from './hooks/revalidateHeader';
 
 export const Header: GlobalConfig = {
   slug: 'header',
+  label: {
+    es: 'Encabezado',
+  },
   access: {
     read: () => true,
   },
@@ -12,6 +15,9 @@ export const Header: GlobalConfig = {
     {
       name: 'navItems',
       type: 'array',
+      label: {
+        es: 'Elementos de navegación',
+      },
       fields: [
         link({
           appearances: false,
@@ -29,4 +35,4 @@ export const Header: GlobalConfig = {
   hooks: {
     afterChange: [revalidateHeader],
   },
-}
+};

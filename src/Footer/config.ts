@@ -1,10 +1,13 @@
-import type { GlobalConfig } from 'payload'
+import type { GlobalConfig } from 'payload';
 
-import { link } from '@/fields/link'
-import { revalidateFooter } from './hooks/revalidateFooter'
+import { link } from '@/fields/link';
+import { revalidateFooter } from './hooks/revalidateFooter';
 
 export const Footer: GlobalConfig = {
   slug: 'footer',
+  label: {
+    es: 'Pie de página',
+  },
   access: {
     read: () => true,
   },
@@ -12,6 +15,9 @@ export const Footer: GlobalConfig = {
     {
       name: 'navItems',
       type: 'array',
+      label: {
+        es: 'Enlaces del pie de página',
+      },
       fields: [
         link({
           appearances: false,
@@ -29,4 +35,4 @@ export const Footer: GlobalConfig = {
   hooks: {
     afterChange: [revalidateFooter],
   },
-}
+};

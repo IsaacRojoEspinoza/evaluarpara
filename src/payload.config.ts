@@ -1,30 +1,28 @@
-import { mongooseAdapter } from '@payloadcms/db-mongodb'
-import sharp from 'sharp'
-import path from 'path'
-import { buildConfig, PayloadRequest} from 'payload'
-import { fileURLToPath } from 'url'
+import { mongooseAdapter } from '@payloadcms/db-mongodb';
+import sharp from 'sharp';
+import path from 'path';
+import { buildConfig, PayloadRequest } from 'payload';
+import { fileURLToPath } from 'url';
+import { es } from '@payloadcms/translations/languages/es';
 
-import { Categories } from './collections/Categories'
-import { Media } from './collections/Media'
-import { Pages } from './collections/Pages'
-import { Posts } from './collections/Posts'
-import { Users } from './collections/Users'
-import { Footer } from './Footer/config'
-import { Header } from './Header/config'
-import { plugins } from './plugins'
-import { defaultLexical } from '@/fields/defaultLexical'
-import { getServerSideURL } from './utilities/getURL'
-import { customTranslations } from './spain/custom-translations'
-import { es } from '@payloadcms/translations/languages/es'
+import { Categories } from './collections/Categories';
+import { Media } from './collections/Media';
+import { Pages } from './collections/Pages';
+import { Posts } from './collections/Posts';
+import { Users } from './collections/Users';
+import { Footer } from './Footer/config';
+import { Header } from './Header/config';
+import { plugins } from './plugins';
+import { defaultLexical } from '@/fields/defaultLexical';
+import { getServerSideURL } from './utilities/getURL';
+import { customTranslations } from './spain/custom-translations';
 
+const filename = fileURLToPath(import.meta.url);
+const dirname = path.dirname(filename);
 
-const filename = fileURLToPath(import.meta.url)
-const dirname = path.dirname(filename)
 export default buildConfig({
   admin: {
     components: {
-      beforeLogin: ['@/components/BeforeLogin'],
-      beforeDashboard: ['@/components/BeforeDashboard'],
       graphics: {
         Logo: '/graphics/Logo/index.tsx#Logo',
       },
@@ -32,7 +30,6 @@ export default buildConfig({
     importMap: {
       baseDir: path.resolve(dirname),
     },
-
     user: Users.slug,
     livePreview: {
       breakpoints: [
@@ -63,14 +60,14 @@ export default buildConfig({
   }),
   collections: [Pages, Posts, Media, Categories, Users],
   i18n: {
-    fallbackLanguage: 'es', // Cambiado a español como idioma de respaldo
-    supportedLanguages: { es }, // Solo español
-    translations: customTranslations, // Usar traducciones personalizadas
+    fallbackLanguage: 'es',
+    supportedLanguages: { es },
+    translations: customTranslations,
   },
   cors: [getServerSideURL()].filter(Boolean),
   globals: [Header, Footer],
   plugins: [
-    ...plugins,
+    ...plugins, // Asegúrate de incluir aquí los plugins como @payloadcms/plugin-redirects, @payloadcms/plugin-form-builder, @payloadcms/plugin-search si están en uso
   ],
   secret: process.env.PAYLOAD_SECRET,
   sharp,
@@ -80,11 +77,11 @@ export default buildConfig({
   jobs: {
     access: {
       run: ({ req }: { req: PayloadRequest }): boolean => {
-        if (req.user) return true
-        const authHeader = req.headers.get('authorization')
-        return authHeader === `Bearer ${process.env.CRON_SECRET}`
+        if (req.user) return true;
+        const authHeader = req.headers.get('authorization');
+        return authHeader === `Bearer ${process.env.CRON_SECRET}`;
       },
     },
     tasks: [],
   },
-})
+});
