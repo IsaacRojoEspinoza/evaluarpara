@@ -5,7 +5,8 @@ import React, { useState, useEffect } from 'react'
 import type { Header as HeaderType } from '@/payload-types'
 import { CMSLink } from '@/components/Link'
 import Link from 'next/link'
-import { Instagram, Facebook, X } from 'lucide-react'
+import { Facebook, X } from 'lucide-react'
+import { FaTiktok } from "react-icons/fa"
 import { motion } from 'framer-motion'
 import { fadeIn, slideIn } from '@/styles/animations'
 
@@ -114,7 +115,7 @@ export const HeaderNav: React.FC<{ data: HeaderType }> = ({ data }) => {
             aria-label="TikTok"
             className="text-white md:text-inherit hover:text-accent p-1 md:p-2"
           >
-            <Instagram className="w-5 h-5" />
+            <FaTiktok className="w-5 h-5" />
           </a>
           <a
             href="https://www.facebook.com/profile.php?id=61578839444432&mibextid=wwXIfr&rdid=bvrPBDGuRLZkANGA&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1BoZjxrNiY%2F%3Fmibextid%3DwwXIfr#"
