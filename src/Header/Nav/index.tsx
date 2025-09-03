@@ -5,7 +5,7 @@ import React, { useState, useEffect } from 'react'
 import type { Header as HeaderType } from '@/payload-types'
 import { CMSLink } from '@/components/Link'
 import Link from 'next/link'
-import { Instagram, Twitter, Video } from 'lucide-react'
+import { Instagram, Facebook, X } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { fadeIn, slideIn } from '@/styles/animations'
 
@@ -36,7 +36,7 @@ type NavItemProps = {
 const NavItem = ({ children, index, delay, onClick }: NavItemProps) => {
   return (
     <motion.li
-      className="group"
+      className="group text-center" // Added text-center to center the text within the li
       variants={slideIn({ delay: delay + index / 10, direction: 'down' })}
       initial="hidden"
       animate="show"
@@ -62,12 +62,15 @@ export const HeaderNav: React.FC<{ data: HeaderType }> = ({ data }) => {
       id="navbar"
       className="fixed inset-x-0 top-0 z-50 flex items-center justify-between px-4 py-2 md:px-6 md:py-4 duration-500 backdrop-blur-lg bg-opacity-90 bg-gray-800 md:bg-transparent"
     >
-      {/* Logo o título aquí si lo tienes */}
-      <div className="flex items-center flex-1">
+      {/* Logo and hamburger button container */}
+      <div className="flex items-center">
+        <Link href="/" aria-label="Home">
+          <img src="/logo.png" alt="Logo" className="h-12 w-auto md:h-16 object-contain" />
+        </Link>
         {/* Botón hamburguesa solo en móvil */}
         <button
           onClick={() => setNavbarCollapsed((prev) => !prev)}
-          className="md:hidden text-white text-2xl focus:outline-none p-2 bg-transparent border-none"
+          className="md:hidden text-white text-2xl focus:outline-none p-2 bg-transparent border-none ml-2"
           aria-label="Toggle menu"
         >
           {navbarCollapsed ? (
@@ -91,13 +94,13 @@ export const HeaderNav: React.FC<{ data: HeaderType }> = ({ data }) => {
           transition-all
         `}
       >
-        <ul className="flex flex-col md:flex-row gap-2 md:gap-4 list-style-none w-full md:w-auto overflow-x-auto md:overflow-visible">
+        <ul className="flex flex-col md:flex-row gap-2 md:gap-4 list-style-none w-full md:w-auto overflow-x-auto md:overflow-visible ml-0 md:ml-4">
           {navItems.map(({ link }, i) => (
             <NavItem key={i} index={i} delay={0.8} onClick={() => setNavbarCollapsed(false)}>
               <CMSLink
                 {...link}
                 appearance="link"
-                className="text-[0.75rem] md:text-[1rem] lg:text-[1.1rem] p-1 md:p-2 text-white md:text-inherit hover:text-accent whitespace-nowrap overflow-hidden text-ellipsis max-w-[120px] md:max-w-[180px]"
+                className="text-[0.75rem] md:text-[1rem] lg:text-[1.1rem] p-1 md:p-2 text-white md:text-inherit hover:text-accent whitespace-normal text-center" // Added text-center
               />
             </NavItem>
           ))}
@@ -105,31 +108,31 @@ export const HeaderNav: React.FC<{ data: HeaderType }> = ({ data }) => {
         {/* Íconos sociales solo en menú, en móvil y desktop */}
         <div className="flex gap-2 md:gap-3 mt-2 md:mt-0 md:ml-4">
           <a
-            href="https://instagram.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Instagram"
-            className="text-white md:text-inherit hover:text-accent p-1 md:p-2"
-          >
-            <Instagram className="w-5 h-5" />
-          </a>
-          <a
-            href="https://tiktok.com"
+            href="https://www.tiktok.com/@avaluarlacorrupci?_t=ZS-8yby3gZknje&_r=1"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="TikTok"
             className="text-white md:text-inherit hover:text-accent p-1 md:p-2"
           >
-            <Video className="w-5 h-5" />
+            <Instagram className="w-5 h-5" />
           </a>
           <a
-            href="https://twitter.com"
+            href="https://www.facebook.com/profile.php?id=61578839444432&mibextid=wwXIfr&rdid=bvrPBDGuRLZkANGA&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1BoZjxrNiY%2F%3Fmibextid%3DwwXIfr#"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Twitter"
+            aria-label="Facebook"
             className="text-white md:text-inherit hover:text-accent p-1 md:p-2"
           >
-            <Twitter className="w-5 h-5" />
+            <Facebook className="w-5 h-5" />
+          </a>
+          <a
+            href="https://x.com/Evaluarlac88710"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="X"
+            className="text-white md:text-inherit hover:text-accent p-1 md:p-2"
+          >
+            <X className="w-5 h-5" />
           </a>
         </div>
       </nav>
