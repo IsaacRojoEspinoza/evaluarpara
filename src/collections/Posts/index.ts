@@ -146,18 +146,14 @@ export const Posts: CollectionConfig<'posts'> = {
               imagePath: 'meta.image',
             }),
             MetaTitleField({
-              label: { es: 'Título Meta' },
               hasGenerateFn: true,
             }),
             MetaImageField({
-              label: { es: 'Imagen Meta' },
               relationTo: 'media',
             }),
             MetaDescriptionField({
-              label: { es: 'Descripción Meta' },
             }),
             PreviewField({
-              label: { es: 'Vista previa' },
               hasGenerateFn: true,
               titlePath: 'meta.title',
               descriptionPath: 'meta.description',

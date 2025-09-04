@@ -2,7 +2,7 @@ version: '3'
 
 services:
   payload:
-    image: payload-cms # Usa una imagen personalizada si construyes con el Dockerfile
+    image: payload-cms
     build:
       context: .
       dockerfile: Dockerfile
@@ -12,13 +12,15 @@ services:
       - .:/app
       - node_modules:/app/node_modules
     working_dir: /app
-    command: sh -c "yarn install && yarn build && yarn start"
+    command: yarn start
     env_file:
       - .env
     environment:
-      - MONGODB_URI=mongodb://127.0.0.1:27017/payload
+      - NODE_ENV=production
     networks:
       - app-network
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
 
 networks:
   app-network:
