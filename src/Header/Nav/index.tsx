@@ -5,6 +5,8 @@ import React, { useState, useEffect } from 'react'
 import type { Header as HeaderType } from '@/payload-types'
 import { CMSLink } from '@/components/Link'
 import Link from 'next/link'
+import Image from 'next/image';
+
 import { Facebook, X } from 'lucide-react'
 import { FaTiktok } from "react-icons/fa"
 import { motion } from 'framer-motion'
@@ -34,7 +36,7 @@ type NavItemProps = {
   onClick?: (event: React.MouseEvent) => void
 }
 
-const NavItem = ({ children, index, delay, onClick }: NavItemProps) => {
+const NavItem = ({ children, index, delay }: NavItemProps) => {
   return (
     <motion.li
       className="group text-center" // Added text-center to center the text within the li
@@ -66,8 +68,9 @@ export const HeaderNav: React.FC<{ data: HeaderType }> = ({ data }) => {
       {/* Logo and hamburger button container */}
       <div className="flex items-center">
         <Link href="/" aria-label="Home">
-          <img src="/logo.png" alt="Logo" className="h-12 w-auto md:h-16 object-contain" />
+          <Image src="/logo.png" alt="Logo" width={100} height={48} className="object-contain" />
         </Link>
+
         {/* Botón hamburguesa solo en móvil */}
         <button
           onClick={() => setNavbarCollapsed((prev) => !prev)}

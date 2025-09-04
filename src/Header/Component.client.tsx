@@ -2,7 +2,6 @@
 
 // Content substitutes: Replaces original Component.client.tsx with updated HeaderNav integration
 import { useHeaderTheme } from '@/providers/HeaderTheme'
-import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import React, { useEffect, useState } from 'react'
 

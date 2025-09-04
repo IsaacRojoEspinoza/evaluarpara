@@ -2,30 +2,27 @@ version: '3'
 
 services:
   payload:
-    image: node:18-alpine
+    image: payload-cms # Usa una imagen personalizada si construyes con el Dockerfile
+    build:
+      context: .
+      dockerfile: Dockerfile
     ports:
       - '3000:3000'
     volumes:
-      - .:/home/node/app
-      - node_modules:/home/node/app/node_modules
-    working_dir: /home/node/app/
-    command: sh -c "yarn install && yarn dev"
-    depends_on:
-      - mongo
+      - .:/app
+      - node_modules:/app/node_modules
+    working_dir: /app
+    command: sh -c "yarn install && yarn build && yarn start"
     env_file:
       - .env
+    environment:
+      - MONGODB_URI=mongodb://127.0.0.1:27017/payload
+    networks:
+      - app-network
 
-  mongo:
-    image: mongo:latest
-    ports:
-      - '27017:27017'
-    command:
-      - --storageEngine=wiredTiger
-    volumes:
-      - data:/data/db
-    logging:
-      driver: none
+networks:
+  app-network:
+    driver: bridge
 
 volumes:
-  data:
   node_modules:

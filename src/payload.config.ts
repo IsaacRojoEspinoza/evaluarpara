@@ -61,9 +61,13 @@ export default buildConfig({
   collections: [Pages, Posts, Media, Categories, Users],
   i18n: {
     fallbackLanguage: 'es',
-    supportedLanguages: { es },
+    supportedLanguages: {
+      es,
+    },
     translations: customTranslations,
   },
+
+
   cors: [getServerSideURL()].filter(Boolean),
   globals: [Header, Footer],
   plugins: [
